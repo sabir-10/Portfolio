@@ -1,16 +1,59 @@
-# React + Vite
+# Afnan Sabir Mohammed — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page portfolio with a networking theme, built with React, Vite and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+**Live site:** https://sabir-10.github.io/Portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Animated network topology in the hero (nodes, links and moving packets)
+- Day/night mode that remembers the visitor's choice
+- Sticky navbar with active-section highlighting and a mobile menu
+- Experience timeline styled as a `traceroute`
+- Certification badges, education and honors
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Project structure
 
-## Expanding the ESLint configuration
+```
+.
+├── .github/workflows/deploy.yml   # builds and deploys to GitHub Pages on every push to main
+├── index.html                     # page shell + theme bootstrap script
+├── public/
+│   ├── favicon.svg
+│   └── badges/                    # certification badge images
+├── src/
+│   ├── App.jsx                    # all page content and sections (edit the `profile` object to update text)
+│   ├── NetworkCanvas.jsx          # animated network background
+│   ├── index.css                  # Tailwind import + day/night colour tokens
+│   └── main.jsx                   # React entry point
+├── vite.config.js                 # base: "./" so it works on GitHub Pages
+└── package.json
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Run locally
+
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Production build:
+
+```bash
+npm run build
+npm run preview    # serves the built site from dist/
+```
+
+## Updating content
+
+Everything shown on the site lives in the `profile` object at the top of `src/App.jsx`:
+experience, skills, certifications, education, honors and contact links.
+Edit it, commit, and push — the site redeploys automatically.
+
+## Deploying
+
+Deployment runs through GitHub Actions (`.github/workflows/deploy.yml`).
+One-time setup: in the repository go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+After that, every push to `main` builds and publishes the site.

@@ -1,13 +1,127 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 @import "tailwindcss";
-@import "@fontsource/poppins/400.css";
-@import "@fontsource/poppins/700.css";
-@import "@fontsource/merriweather/400.css";
-@import "@fontsource/merriweather/700.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
-html, body, #root {
-  height: 100%;
+/* Semantic colour tokens; values switch between day (default) and night (.dark). */
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+  --color-gold: var(--gold);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f5f8fc;
+  --surface: rgb(255 255 255 / 0.85);
+  --line: #dbe3ee;
+  --ink: #0b1324;
+  --body: #334155;
+  --muted: #64748b;
+  --accent: #0e7490;
+  --accent-2: #047857;
+  --on-accent: #ffffff;
+  --gold: #a16207;
+  --grid: rgb(15 23 42 / 0.05);
+  /* network canvas (r g b) */
+  --net-link: 14 116 144;
+  --net-node: 100 116 139;
+  --net-core: 8 145 178;
+  --net-packet: 5 150 105;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #070b14;
+  --surface: rgb(15 23 42 / 0.6);
+  --line: #1e293b;
+  --ink: #f8fafc;
+  --body: #cbd5e1;
+  --muted: #94a3b8;
+  --accent: #22d3ee;
+  --accent-2: #34d399;
+  --on-accent: #020617;
+  --gold: #fbbf24;
+  --grid: rgb(148 163 184 / 0.05);
+  --net-link: 56 189 248;
+  --net-node: 148 163 184;
+  --net-core: 34 211 238;
+  --net-packet: 52 211 153;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* faint grid, like a topology canvas */
+.grid-bg {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.hero-fade {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg) 88%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 40%, transparent) 55%,
+    transparent 100%
+  );
+}
+.hero-fade-bottom {
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+
+.gold-card {
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 60%),
+    var(--surface);
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes ping-dot {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 60%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.link-up {
+  animation: ping-dot 1.8s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .caret, .link-up { animation: none; }
+  body { transition: none; }
 }
